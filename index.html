@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>꼬꼬너 - 꼬리에 꼬리를 물어 찾은 너</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #ff6f0f 0%, #ff8f3f 50%, #ffb347 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .title {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #ff6f0f, #ff8f3f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .description {
+            background: rgba(255, 111, 15, 0.1);
+            border: 2px solid rgba(255, 111, 15, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .section {
+            display: none;
+            margin-bottom: 20px;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .login-container {
+            text-align: center;
+            padding: 40px 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .login-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .login-subtitle {
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .login-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 3px 10px rgba(102, 126, 234, 0.3);
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .user-info {
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            display: none;
+            text-align: center;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid #667eea;
+        }
+
+        .logout-btn {
+            background: #f44336;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 6px 15px;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .privacy-notice {
+            background: rgba(76, 175, 80, 0.1);
+            border: 2px solid rgba(76, 175, 80, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            color: #2e7d32;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .category-card {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .category-card:hover, .category-card.selected {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .category-icon {
+            font-size: 2rem;
+        }
+
+        .category-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .current-category-bar {
+            background: #667eea;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .exit-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 6px 15px;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .exit-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .step-indicator {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #ddd;
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #667eea;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .tag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .tag {
+            background: #667eea;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            border: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .tag:hover {
+            background: #5a6fd8;
+        }
+
+     .tag.selected {
+            background: #ff6b35;
+        }
+
+        .tag.other {
+            background: #28a745;
+        }
+
+        .tag.other:hover {
+            background: #218838;
+        }
+
+        .tag.other.selected {
+            background: #dc3545;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        .pagination-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            padding: 20px 0;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .page-info {
+            color: #666;
+            font-weight: 600;
+        }
+
+        .pagination-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-nav {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-prev {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-next {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-nav:hover:not(:disabled) {
+            transform: translateY(-2px);
+        }
+
+        .btn-nav:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .match-item {
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .match-item:hover {
+            background: rgba(102, 126, 234, 0.2);
+        }
+
+        .match-percentage {
+            background: #4CAF50;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-weight: bold;
+        }
+
+        .comparison-item {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 2px solid #ddd;
+        }
+
+        .answer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .answer-box {
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .my-answer {
+            background: rgba(102, 126, 234, 0.1);
+            border: 2px solid rgba(102, 126, 234, 0.3);
+        }
+
+        .partner-answer {
+            background: rgba(255, 107, 53, 0.1);
+            border: 2px solid rgba(255, 107, 53, 0.3);
+        }
+
+        .chat-container {
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .chat-messages {
+            height: 300px;
+            overflow-y: auto;
+            padding: 15px;
+            background: white;
+        }
+
+        .message {
+            margin-bottom: 10px;
+            padding: 10px 15px;
+            border-radius: 15px;
+            max-width: 70%;
+        }
+
+        .message.sent {
+            background: #667eea;
+            color: white;
+            margin-left: auto;
+        }
+
+        .message.received {
+            background: #f1f1f1;
+        }
+
+        .chat-input-area {
+            display: flex;
+            padding: 15px;
+            gap: 10px;
+            background: white;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 20px;
+            outline: none;
+        }
+
+        .send-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            .title {
+                font-size: 2rem;
+            }
+            .answer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+         <div class="sidebar"></div>
+        <div class="main-content">
+       
+ <div class="header">
+            <h1 class="title">🔗 꼬꼬너</h1>
+            <button onclick="goToStart()" style="position: absolute; top: 20px; right: 20px; background: #667eea; color: white; border: none; padding: 8px 15px; border-radius: 20px; cursor: pointer; font-size: 0.9rem;">🏠 홈으로</button>
+            <p class="subtitle">꼬리에 꼬리를 물어 찾은 너</p>
+            <div class="description">
+                <strong>기억을 더듬어서 <span style="color: #667eea;">[실종아동]</span>과 <span style="color: #667eea;">[가족]</span>이 서로 찾는 서비스입니다.</strong><br>
+                <div style="text-align: left;">
+                1. [이름]이나 [연락처] 없이도 어렴풋한 기억만으로 인연을 찾을 수 있습니다. <br>
+                2. 입력하신 자료는 [로그아웃]하기 전까지 저장되어 있습니다. <br>        
+                3. 입력칸에 여러 내용을 입력할 경우 [쉼표]로 구분해 주시고 <br>
+                4. 해당 내용이 없을 경우 비워놓으세요. <br>
+                5. 태그 버튼에서 여러개 선택하셔도 됩니다. <br>
+                6. 더 쓰고싶은 내용은 맨 마지막 [못다한 말]에 충분히 써주세요. 
+                </div>
+            </div>
+        </div>
+        <div class="step-indicator" id="stepIndicator"></div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        
+   
+
+        <!-- 시작 화면 -->
+        <div class="section active" id="startSection">
+          <div class="login-container" id="loginContainer">
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <div style="width: 60px; height: 60px; background: #667eea; border-radius: 50%; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px;">프로필</div>
+                    <h3 style="margin: 0; font-size: 1.2rem;" id="loginStatus">로그인이 필요합니다</h3>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="display: flex; align-items: center; justify-content: center; margin-bottom: 10px; font-size: 0.9rem; color: #666;">
+                        <input type="checkbox" id="privacyAgree" style="margin-right: 8px;">
+                        <span>개인정보 수집·이용에 동의합니다 <a href="#" onclick="showPrivacyModal()" style="color: #667eea; text-decoration: underline;">[자세히보기]</a></span>
+                    </label>
+                </div>
+                <div style="display: flex; gap: 10px; justify-content: center; margin-bottom: 15px;">
+                    <button class="login-btn" style="background: #f44336; padding: 10px 20px; font-size: 14px;" onclick="logout()">회원가입</button>
+                    <button class="login-btn" style="background: #4CAF50; padding: 10px 20px; font-size: 14px;" onclick="showLoginModal()">로그인</button>
+                </div>
+                <p style="text-align: center; color: #666; font-size: 0.9rem; margin: 0;">별명으로만 가입하세요</p>
+            </div>
+            
+           <div class="user-info" id="userInfo">
+                <div class="user-profile">
+                    <img class="user-avatar" id="userAvatar" src="" alt="프로필">
+                    <div>
+                        <div style="font-weight: 600;" id="userName">사용자명</div>
+                       
+                    </div>
+                </div>
+                <button class="logout-btn" onclick="logoutUser()" style="background: #f44336;">로그아웃</button>
+            </div>
+            
+          <div class="privacy-notice" id="privacyNotice">
+                🔒 개인정보 보호를 위해 실명과 주민번호는 수집하지 않으며 기억 기반으로 진행합니다.
+            </div>
+            
+           <div style="text-align: center;" id="startBtnContainer">
+                <button class="btn btn-primary" onclick="showCategories()">시작하기</button>
+            </div>
+        </div>
+
+       
+
+        <!-- 질문 섹션 -->
+        <div class="section" id="questionSection">
+            <div id="questionsContainer"></div>
+            
+            <div class="pagination-container">
+                <div class="page-info" id="pageInfo">1 / 1</div>
+                <div class="pagination-buttons">
+                    <button class="btn-nav btn-prev" id="prevBtn" onclick="previousPage()" disabled>이전</button>
+                    <button class="btn-nav btn-next" id="nextBtn" onclick="nextPage()">다음</button>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn btn-secondary" onclick="reviewAnswers()">답변 확인</button>
+                <button class="btn btn-primary" onclick="startMatching()">매칭 시작</button>
+            </div>
+        </div>
+
+        <!-- 답변 검토 -->
+        <div class="section" id="reviewSection">
+            <h3>입력하신 내용을 확인해주세요</h3>
+            <div id="reviewContent"></div>
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn btn-primary" onclick="proceedToMatching()">매칭하기</button>
+                <button class="btn btn-secondary" onclick="goBackToQuestions()">수정하기</button>
+            </div>
+        </div>
+
+        <!-- 매칭 결과 -->
+        <div class="section" id="matchingSection">
+            <h3>매칭 결과</h3>
+            <div id="matchList"></div>
+        </div>
+
+        <!-- 비교 화면 -->
+        <div class="section" id="comparisonSection">
+            <h3>상세 비교</h3>
+            <div id="comparisonContent"></div>
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn btn-primary" onclick="startChat()">채팅하기</button>
+                <button class="btn btn-secondary" onclick="goBackToMatching()">뒤로가기</button>
+            </div>
+        </div>
+
+        <!-- 채팅 -->
+        <div class="section" id="chatSection">
+            <div class="chat-container">
+                <div class="chat-header">채팅방</div>
+                <div class="chat-messages" id="chatMessages"></div>
+                <div class="chat-input-area">
+                    <input type="text" class="chat-input" id="chatInput" placeholder="메시지를 입력하세요..." onkeypress="if(event.key==='Enter') sendMessage()">
+                    <button class="send-btn" onclick="sendMessage()">전송</button>
+                </div>
+            </div>
+        </div>
+    </div>
+<!-- 로그인 모달 [여기에 넣어주세요] ← -->
+    <div id="loginModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000;">
+        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 30px; border-radius: 15px; width: 400px;">
+            <h3 style="text-align: center; margin-bottom: 20px;">기존 회원 로그인</h3>
+            <input type="text" id="loginNicknameInput" placeholder="닉네임을 입력하세요" style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; margin-bottom: 15px;">
+            <div style="text-align: center;">
+                <button onclick="loginExistingUser()" style="background: #4CAF50; color: white; border: none; padding: 10px 20px; border-radius: 8px; margin-right: 10px;">로그인</button>
+                <button onclick="closeLoginModal()" style="background: #6c757d; color: white; border: none; padding: 10px 20px; border-radius: 8px;">취소</button>
+            </div>
+        </div>
+    </div>
+ <!-- 개인정보처리방침 모달 -->
+    <div id="privacyModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1001;">
+        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 30px; border-radius: 15px; width: 500px; max-height: 80vh; overflow-y: auto;">
+            <h3 style="text-align: center; margin-bottom: 20px;">개인정보 수집·이용 동의서</h3>
+            <div style="font-size: 0.9rem; line-height: 1.6; color: #333;">
+                <h4>1. 수집하는 개인정보 항목</h4>
+                <p>• 닉네임 (필수)<br>• 기억 관련 정보 (선택)</p>
+                
+                <h4>2. 개인정보 수집·이용 목적</h4>
+                <p>• 실종아동과 가족 매칭 서비스 제공<br>• 서비스 이용자 식별</p>
+                
+                <h4>3. 개인정보 보유·이용기간</h4>
+                <p>• 로그아웃 시까지 (로컬 저장)</p>
+                
+                <h4>4. 개인정보 제3자 제공</h4>
+                <p>• 제3자에게 제공하지 않습니다</p>
+                
+                <h4>5. 개인정보 처리위탁</h4>
+                <p>• 위탁하지 않습니다</p>
+                
+                <p style="font-weight: bold; margin-top: 15px;">※ 동의를 거부할 권리가 있으나, 거부 시 서비스 이용이 제한됩니다.</p>
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <button onclick="closePrivacyModal()" style="background: #667eea; color: white; border: none; padding: 10px 20px; border-radius: 8px;">확인</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 'start';
+        let selectedCategory = '';
+        let answers = {};
+        let currentPartner = null;
+        let currentPage = 0;
+        let questionsPerPage = 5;
+        let totalPages = 0;
+        let currentQuestions = [];
+        let currentUser = null;
+
+        // 압축된 질문 데이터
+        const questionData = {
+            missing: [
+                {id: 'sex', q: '나의 성별은?', type: 'tags', options: ['남자','여자'],},
+                {id: 'rel', q: '찾는 상대방은?', type: 'tags', options: ['아들','딸','조카','부모님','형제','자매','할아버지','할머니','삼촌','이모','기타'], required: true, hasInput: true, inputPlaceholder: '해당사항이 없으면 직접 입력하세요'},
+                {id: 'age', q: '헤어질 때 나이는?', type: 'text', placeholder: '예: 5살', required: true},
+                {id: 'house', q: '집 형태는?', type: 'tags', options: ['한옥','양옥','아파트','단독주택','빌라','기타'], required: true, hasInput: true, inputPlaceholder: '해당사항이 없으면 직접 입력하세요'},
+                {id: 'door', q: '대문 색깔은?', type: 'tags', options: ['파란색','초록색','갈색','회색','빨간색','흰색','기타'], required: true, hasInput: true, inputPlaceholder: '해당사항이 없으면 직접 입력하세요'},
+                {id: 'floor', q: '몇층 집에서 몇층에 살았나요?', type: 'text', placeholder: '예: 1층'},
+                {id: 'stairs', q: '집 앞에 계단이 있었다면 몇개였나요?', type: 'text', placeholder: '예: 3개'},
+                {id: 'near', q: '집 근처 시설', type: 'tags', options: ['우물','놀이터','공원','시장','상점','학교','병원','교회','기타'], required: true, hasInput: true, inputPlaceholder: '해당사항이 없으면 직접 입력하세요'},
+                {id: 'yard', q: '마당에 있던 것', type: 'tags', options: ['장독대','우물','나무','화단','텃밭','강아지집','닭장','기타'], required: true, hasInput: true, inputPlaceholder: '해당사항이 없으면 직접 입력하세요'},
+                {id: 'crops', q: '텃밭이 있었다면 농작물은 무엇이었나요?', type: 'text', placeholder: '예: 고추, 깻잎, 상추'},
+                {id: 'religion', q: '종교관련 물건이 있었나요?', type: 'text', placeholder: '예: 십자가, 불상'},
+
+
+                {id: 'relative', q: '자주 놀러가던 친척집', type: 'tags', options: ['할아버지댁','외가댁','삼촌','고모','이모','기타'], required: true, hasInput: true, inputPlaceholder: '해당사항이 없으면 직접 입력하세요'},
+                {id: 'toys', q: '자주 갖고 놀던 장난감', type: 'text', placeholder: '예: 자전거, 인형'},
+                {id: 'gifts', q: '크리스마스 때 받은 선물', type: 'text', placeholder: '예: 빨간 자전거'},
+                {id: 'trips', q: '기억나는 여행', type: 'text', placeholder: '예: 바닷가, 할머니집, 친척집'},
+                {id: 'scold', q: '혼난 기억', type: 'text', placeholder: '예: 엄마 화장품 만져서 혼났는데'},
+                {id: 'incident', q: '집에 큰 사건이 있었나요?', type: 'text', placeholder: '예: 화재, 도둑'},
+
+
+                {id: 'praise', q: '칭찬받은 기억', type: 'text', placeholder: '예: 동생을 잘 봐줘서'},
+                {id: 'family_body', q: '가족 신체특징', type: 'text', placeholder: '예: 엄마의 얼굴 점, 아버지의 다리 흉터'},
+                {id: 'my_body', q: '내 몸의 신체특징', type: 'text', placeholder: '예: 점, 흉터'},
+                {id: 'parents_job', q: '부모님의 직업', type: 'text', placeholder: '예: 아버지 세탁소, 엄마 식당'},
+
+
+                {id: 'sick', q: '아팠던 가족', type: 'text', placeholder: '예: 할머니의 당뇨, 동생의 소아마비'},
+                {id: 'deceased', q: '돌아가신 분이 있었나요?', type: 'text', placeholder: '예: 할아버지 별세, 형의 교통사고'},
+
+
+                {id: 'food', q: '엄마가 잘해주던 음식', type: 'tags', options: ['김치찌개','된장찌개','미역국','불고기','갈비','볶음밥','기타'], required: true, hasInput: true, inputPlaceholder: '해당사항이 없으면 직접 입력하세요'},
+                {id: 'snack', q: '자주 했던 군것질', type: 'tags', options: ['사탕','과자','떡볶이','순대','어묵','아이스크림','기타'], required: true, hasInput: true, inputPlaceholder: '해당사항이 없으면 직접 입력하세요'},
+                {id: 'friends', q: '동네 친구 이름', type: 'text', placeholder: '예: 철수, 영희'},
+                {id: 'school', q: '내가 다녔던 학교 이름 전부', type: 'text', placeholder: '예: 매동초, 선린중, 휘문고, 고려대'},
+
+
+                {id: 'village', q: '살았던 동네 이름 전부 써주세요', type: 'text', placeholder: '예: 응암동, 원미동'},
+                {id: 'additional', q: '설문에서 [못다한 말] 여기 충분히 쓰세요.', type: 'textarea', placeholder: '추가로 기억나는 내용이나 하고 싶은 말씀을 자유롭게 써주세요...'}
+            ],
+           
+        };
+
+        // 페이지 로드시 로그인 상태 확인
+        window.addEventListener('load', function() {
+            checkLoginStatus();
+        });
+
+      function checkLoginStatus() {
+    const savedUser = localStorage.getItem('kkokko_user');
+    if (savedUser) {
+        currentUser = JSON.parse(savedUser);
+        
+        // 저장된 답변 불러오기
+        const savedAnswers = localStorage.getItem('answers_' + currentUser.nickname);
+        if (savedAnswers) {
+            answers = JSON.parse(savedAnswers);
+        }
+    }
+    
+    // 항상 로그인 화면 표시
+    showLoginForm();
+}
+
+  
+
+   
+function logout() {
+            // 개인정보 동의 체크 확인
+            const privacyAgree = document.getElementById('privacyAgree');
+            if (!privacyAgree.checked) {
+                alert('개인정보 수집·이용에 동의해야 회원가입이 가능합니다.');
+                return;
+            }
+            
+            // 회원가입 기능으로 변경
+            const nickname = prompt('새로운 닉네임을 입력하세요:');
+            
+            if (!nickname) {
+                alert('닉네임을 입력해주세요.');
+                return;
+            }
+            
+            // 중복 체크
+            const usedNicknames = JSON.parse(localStorage.getItem('used_nicknames') || '[]');
+            
+            if (usedNicknames.includes(nickname)) {
+                alert('이미 사용중인 닉네임입니다. 다른 닉네임을 사용해주세요.');
+                return;
+            }
+            
+            // 새 회원 생성
+            const newUser = {
+                id: 'user_' + Date.now(),
+                nickname: nickname,
+                profile_image: 'https://via.placeholder.com/50?text=😊'
+            };
+            
+            currentUser = newUser;
+            localStorage.setItem('kkokko_user', JSON.stringify(newUser));
+            
+            // 사용된 닉네임 목록에 추가
+            usedNicknames.push(nickname);
+            localStorage.setItem('used_nicknames', JSON.stringify(usedNicknames));
+            
+            alert('회원가입이 완료되었습니다, ' + nickname + '님!');
+            showUserInfo();
+        }
+      function showLoginForm() {
+            document.getElementById('loginContainer').style.display = 'block';
+            document.getElementById('userInfo').style.display = 'none';
+            document.getElementById('privacyNotice').style.display = 'block';
+            document.getElementById('startBtnContainer').style.display = 'none';
+            document.getElementById('loginStatus').textContent = '로그인이 필요합니다';
+        }
+
+      function showUserInfo() {
+            document.getElementById('loginContainer').style.display = 'none';
+            document.getElementById('userInfo').style.display = 'block';
+            document.getElementById('privacyNotice').style.display = 'block';
+            document.getElementById('startBtnContainer').style.display = 'block';
+            
+            if (currentUser) {
+                document.getElementById('userName').textContent = currentUser.nickname;
+                document.getElementById('userAvatar').src = currentUser.profile_image;
+            }
+        }
+
+      function showCategories() {
+            if (!currentUser) {
+                alert('로그인이 필요합니다. 위의 회원가입 또는 로그인 버튼을 눌러주세요.');
+                return;
+            }
+            
+           selectedCategory = 'missing';  
+            loadQuestions();  
+        }
+
+     
+
+        function loadQuestions() {
+            updateStep('questions', 1);
+            showSection('questionSection');
+            
+            currentQuestions = questionData[selectedCategory];
+            totalPages = Math.ceil(currentQuestions.length / questionsPerPage);
+            currentPage = 0;
+            
+            renderCurrentPage();
+            updatePagination();
+        }
+
+        function renderCurrentPage() {
+            const container = document.getElementById('questionsContainer');
+            container.innerHTML = '';
+
+            const startIndex = currentPage * questionsPerPage;
+            const endIndex = Math.min(startIndex + questionsPerPage, currentQuestions.length);
+            const pageQuestions = currentQuestions.slice(startIndex, endIndex);
+
+            pageQuestions.forEach(function(q, index) {
+                const div = document.createElement('div');
+                div.className = 'form-group';
+                
+              let inputHTML = '';
+                if (q.type === 'text') {
+                    const value = answers[q.id] || '';
+                    inputHTML = '<input type="text" class="form-input" id="' + q.id + '" placeholder="' + (q.placeholder || '') + '" value="' + value + '" maxlength="100" ' + (q.required ? 'required' : '') + '>';
+                } else if (q.type === 'textarea') {
+                    const value = answers[q.id] || '';
+                    inputHTML = '<textarea class="form-textarea" id="' + q.id + '" placeholder="' + (q.placeholder || '') + '" maxlength="1000" ' + (q.required ? 'required' : '') + ' style="height: 120px; resize: vertical;">' + value + '</textarea>';
+              } else if (q.type === 'tags') {
+    inputHTML = '<div class="tag-container">';
+    q.options.forEach(function(option) {
+        const isSelected = answers[q.id] && Array.isArray(answers[q.id]) && answers[q.id].includes(option) ? 'selected' : '';
+        const otherClass = option === '기타' ? ' other' : '';
+        inputHTML += '<button class="tag ' + isSelected + otherClass + '" onclick="toggleTag(this, \'' + q.id + '\', \'' + option + '\')">' + option + '</button>';
+    });
+                    inputHTML += '</div>';
+                    
+                    // 기타 입력칸 추가 [여기에 넣어주세요] ←
+                    if (q.hasInput) {
+                        const inputValue = answers[q.id + '_input'] || '';
+                        const isVisible = answers[q.id] && answers[q.id].includes('기타') ? 'block' : 'none';
+                        inputHTML += '<div id="' + q.id + '_input_container" style="display: ' + isVisible + '; margin-top: 10px;">';
+                        inputHTML += '<input type="text" class="form-input" id="' + q.id + '_input" placeholder="' + q.inputPlaceholder + '" value="' + inputValue + '" style="width: 100%;" maxlength="30">';
+                        inputHTML += '</div>';
+                    }
+                }
+
+                div.innerHTML = '<label class="form-label">' + (startIndex + index + 1) + '. ' + q.q + ' ' + (q.required ? '<span style="color: red;">*</span>' : '') + '</label>' + inputHTML;
+                
+                container.appendChild(div);
+            });
+        }
+
+        function updatePagination() {
+            document.getElementById('pageInfo').textContent = (currentPage + 1) + ' / ' + totalPages;
+            document.getElementById('prevBtn').disabled = currentPage === 0;
+            document.getElementById('nextBtn').disabled = currentPage === totalPages - 1;
+        }
+
+        function nextPage() {
+            if (currentPage < totalPages - 1) {
+                saveCurrentPageAnswers();
+                currentPage++;
+                renderCurrentPage();
+                updatePagination();
+            }
+        }
+
+        function previousPage() {
+            if (currentPage > 0) {
+                saveCurrentPageAnswers();
+                currentPage--;
+                renderCurrentPage();
+                updatePagination();
+            }
+        }
+
+        function saveCurrentPageAnswers() {
+            document.querySelectorAll('.form-input, .form-textarea').forEach(function(input) {
+                if (input.value.trim()) {
+                    answers[input.id] = input.value.trim();
+                }
+            });
+             // 답변을 사용자별로 저장 [여기에 넣어주세요] ←
+            if (currentUser) {
+                localStorage.setItem('answers_' + currentUser.nickname, JSON.stringify(answers));
+            }
+        }
+
+      function toggleTag(element, questionId, value) {
+            element.classList.toggle('selected');
+            
+            if (!answers[questionId]) {
+                answers[questionId] = [];
+            }
+            
+            const index = answers[questionId].indexOf(value);
+            if (index > -1) {
+                answers[questionId].splice(index, 1);
+            } else {
+                answers[questionId].push(value);
+            }
+            
+            // 기타 선택 시 입력칸 보이기/숨기기 [여기에 넣어주세요] ←
+            if (value === '기타') {
+                const inputContainer = document.getElementById(questionId + '_input_container');
+                if (inputContainer) {
+                    inputContainer.style.display = answers[questionId].includes('기타') ? 'block' : 'none';
+                }
+            }
+            
+            // 태그 선택 시에도 답변 저장
+            if (currentUser) {
+                localStorage.setItem('answers_' + currentUser.nickname, JSON.stringify(answers));
+            }
+        }
+
+        function reviewAnswers() {
+            saveCurrentPageAnswers();
+            updateStep('review', 2);
+            showSection('reviewSection');
+            
+            const container = document.getElementById('reviewContent');
+            let html = '';
+            
+          currentQuestions.forEach(function(q, index) {
+                const answer = answers[q.id];
+                let displayAnswer = '';
+                
+                if (answer && answer.length > 0) {
+                    if (Array.isArray(answer)) {
+                        // 배열인 경우 (태그 타입)
+                        const displayItems = answer.map(function(item) {
+                            if (item === '기타' && answers[q.id + '_input']) {
+                                return answers[q.id + '_input'];
+                            }
+                            return item;
+                        });
+                        displayAnswer = displayItems.join(', ');
+                    } else {
+                        displayAnswer = answer;
+                    }
+                } else {
+                    displayAnswer = '<span style="color: #999; font-style: italic;">답변 안함</span>';
+                }
+                
+                html += '<div style="background: #f8f9fa; padding: 15px; margin-bottom: 10px; border-radius: 8px; border-left: 4px solid #667eea;">';
+                html += '<div style="font-weight: 600; margin-bottom: 5px;">' + (index + 1) + '. ' + q.q + '</div>';
+                html += '<div style="color: #666;">' + displayAnswer + '</div>';
+                html += '</div>';
+            });
+            
+            container.innerHTML = html;
+        }
+
+        function startMatching() {
+            saveCurrentPageAnswers();
+            proceedToMatching();
+        }
+
+        function proceedToMatching() {
+            updateStep('matching', 3);
+            showSection('matchingSection');
+            
+            document.getElementById('matchList').innerHTML = 
+                '<div class="match-item" onclick="showComparison(\'김○○\', 1)">' +
+                    '<div>' +
+                        '<div style="font-weight: 600;">김○○</div>' +
+                        '<div style="font-size: 0.9rem; color: #666;">비슷한 시기, 지역</div>' +
+                    '</div>' +
+                    '<div class="match-percentage">87%</div>' +
+                '</div>' +
+                '<div class="match-item" onclick="showComparison(\'이○○\', 2)">' +
+                    '<div>' +
+                        '<div style="font-weight: 600;">이○○</div>' +
+                        '<div style="font-size: 0.9rem; color: #666;">기억 내용 일치</div>' +
+                    '</div>' +
+                    '<div class="match-percentage">73%</div>' +
+                '</div>';
+        }
+
+        function showComparison(name, id) {
+            currentPartner = {name: name, id: id};
+            updateStep('comparison', 3);
+            showSection('comparisonSection');
+            
+            const container = document.getElementById('comparisonContent');
+            const comparisons = [
+                {question: '헤어진 나이', myAnswer: answers.age || '7살', partnerAnswer: '8살'},
+                {question: '집 형태', myAnswer: '단독주택', partnerAnswer: '단독주택'},
+                {question: '집 근처', myAnswer: '상점, 우물', partnerAnswer: '상점, 놀이터'}
+            ];
+            
+            let html = '';
+            comparisons.forEach(function(comp) {
+                html += '<div class="comparison-item">';
+                html += '<div style="font-weight: 600; margin-bottom: 10px; text-align: center;">' + comp.question + '</div>';
+                html += '<div class="answer-grid">';
+                html += '<div class="answer-box my-answer">';
+                html += '<div style="font-weight: 600; margin-bottom: 5px;">내 답변</div>';
+                html += '<div>' + comp.myAnswer + '</div>';
+                html += '</div>';
+                html += '<div class="answer-box partner-answer">';
+                html += '<div style="font-weight: 600; margin-bottom: 5px;">' + currentPartner.name + '님</div>';
+                html += '<div>' + comp.partnerAnswer + '</div>';
+                html += '</div>';
+                html += '</div>';
+                html += '</div>';
+            });
+            
+            container.innerHTML = html;
+        }
+
+        function startChat() {
+            updateStep('chat', 4);
+            showSection('chatSection');
+            
+            setTimeout(function() {
+                addMessage('안녕하세요! 매칭되어서 연락드립니다.', 'received');
+            }, 1000);
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                addMessage(message, 'sent');
+                input.value = '';
+                
+                setTimeout(function() {
+                    const responses = ['네, 반가워요!', '정말 신기하네요!', '오랜만이에요!'];
+                    const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                    addMessage(randomResponse, 'received');
+                }, 1000);
+            }
+        }
+
+        function addMessage(text, type) {
+            const messagesDiv = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message ' + type;
+            messageDiv.textContent = text;
+            messagesDiv.appendChild(messageDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function goBackToQuestions() {
+            updateStep('questions', 1);
+            showSection('questionSection');
+        }
+
+        function goBackToMatching() {
+            updateStep('matching', 3);
+            showSection('matchingSection');
+        }
+
+  
+        function updateStep(step, progress) {
+            currentStep = step;
+   const steps = {
+                'start': '시작',
+                'questions': '1단계: 정보 입력',
+                'review': '2단계: 답변 확인',
+                'matching': '3단계: 매칭 결과',
+                'comparison': '3단계: 상세 비교',
+                'chat': '4단계: 채팅'
+            };
+            document.getElementById('stepIndicator').textContent = steps[step] || step;
+            document.getElementById('progressFill').style.width = (progress * 20) + '%';
+        }
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(function(section) {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+        }
+         // 로그인 모달 함수들 [여기에 넣어주세요] ←
+        function showLoginModal() {
+            document.getElementById('loginModal').style.display = 'block';
+            setTimeout(function() {
+                document.getElementById('loginNicknameInput').focus();
+            }, 100);
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').style.display = 'none';
+            document.getElementById('loginNicknameInput').value = '';
+        }
+
+        function loginExistingUser() {
+            const nickname = document.getElementById('loginNicknameInput').value.trim();
+            
+            if (!nickname) {
+                alert('닉네임을 입력해주세요.');
+                return;
+            }
+            
+            const usedNicknames = JSON.parse(localStorage.getItem('used_nicknames') || '[]');
+            
+            if (!usedNicknames.includes(nickname)) {
+                alert('가입되지 않은 닉네임입니다. 회원가입을 먼저 해주세요.');
+                return;
+            }
+            
+            // 기존 회원 로그인
+            const existingUser = {
+                id: 'user_' + nickname,
+                nickname: nickname,
+                profile_image: 'https://via.placeholder.com/50?text=😊'
+            };
+            
+            currentUser = existingUser;
+            localStorage.setItem('kkokko_user', JSON.stringify(existingUser));
+            
+            // 저장된 답변 불러오기
+            const savedAnswers = localStorage.getItem('answers_' + nickname);
+            if (savedAnswers) {
+                answers = JSON.parse(savedAnswers);
+            }
+            
+           closeLoginModal();
+            alert('다시 오신 것을 환영합니다, ' + nickname + '님!');
+            showUserInfo();
+       }
+
+        // 홈으로 돌아가기 함수
+        function goToStart() {
+            if (confirm('초기화면으로 돌아가시겠습니까? (입력한 내용은 저장됩니다)')) {
+                showSection('startSection');
+                updateStep('start', 0);
+                currentPage = 0;
+            }
+        }
+        // 로그아웃 함수
+        function logoutUser() {
+            if (confirm('로그아웃 하시겠습니까?')) {
+                currentUser = null;
+                localStorage.removeItem('kkokko_user');
+                answers = {};
+                showLoginForm();
+                alert('로그아웃되었습니다.');
+            }
+        }
+function showPrivacyModal() {
+            document.getElementById('privacyModal').style.display = 'block';
+        }
+
+        function closePrivacyModal() {
+            document.getElementById('privacyModal').style.display = 'none';
+        }
+
+    </script>
+     </div>
+</body>
+</html>
